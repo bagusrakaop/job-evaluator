@@ -1,0 +1,20 @@
+[project]
+name = "job-evaluator"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "alembic>=1.17.0",
+    "celery>=5.5.3",
+    "dspy>=3.0.3",
+    "fastapi>=0.120.0",
+    "httpx>=0.28.1",
+    "psycopg2-binary>=2.9.11",
+    "pydantic-settings>=2.11.0",
+    "pypdfium2>=4.30.0",
+    "python-multipart>=0.0.20",
+    "qdrant-client>=1.15.1",
+    "redis>=7.0.0",
+    "uvicorn>=0.38.0",
+]

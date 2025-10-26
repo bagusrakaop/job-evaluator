@@ -1,0 +1,715 @@
+{
+	"info": {
+		"_postman_id": "564ebabc-7a19-4ba7-bb56-9912fe7f2bfb",
+		"name": "Job Application Evaluation System",
+		"description": "A backend service for automated job application screening",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "30070944"
+	},
+	"item": [
+		{
+			"name": "cv",
+			"item": [
+				{
+					"name": "upload",
+					"item": [
+						{
+							"name": "List Documents Endpoint",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/cv/upload",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"cv",
+										"upload"
+									]
+								},
+								"description": "List all uploaded documents.\n\nReturns a list of all documents with their metadata."
+							},
+							"response": [
+								{
+									"name": "Successful Response",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/cv/upload",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"cv",
+												"upload"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"documents\": [\n    {\n      \"id\": \"string\",\n      \"name\": \"string\",\n      \"type\": \"Project Report\",\n      \"original_filename\": \"string\",\n      \"created_at\": \"2025-07-07T18:39:58.717Z\",\n      \"updated_at\": \"1989-06-13T07:04:33.362Z\"\n    },\n    {\n      \"id\": \"string\",\n      \"name\": \"string\",\n      \"type\": \"Project Report\",\n      \"original_filename\": \"string\",\n      \"created_at\": \"1957-09-06T19:47:36.141Z\",\n      \"updated_at\": \"2013-08-30T07:56:32.235Z\"\n    }\n  ],\n  \"count\": 336\n}"
+								}
+							]
+						},
+						{
+							"name": "Upload Document Endpoint",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "multipart/form-data"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "file",
+											"description": "The PDF document to upload",
+											"type": "file",
+											"src": []
+										},
+										{
+											"key": "type",
+											"value": "CV",
+											"type": "text"
+										},
+										{
+											"key": "name",
+											"value": "string",
+											"description": "Optional custom name for the document",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/cv/upload",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"cv",
+										"upload"
+									]
+								},
+								"description": "Upload a single document (CV or Project Report).\n\nThis endpoint accepts a single PDF file, its type, and an optional name.\nIt stores the file and returns its metadata, including a unique ID."
+							},
+							"response": [
+								{
+									"name": "Successful Response",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "multipart/form-data"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "formdata",
+											"formdata": [
+												{
+													"key": "file",
+													"description": "The PDF document to upload",
+													"type": "file",
+													"src": []
+												},
+												{
+													"key": "type",
+													"value": "CV",
+													"type": "text"
+												},
+												{
+													"key": "name",
+													"value": "string",
+													"description": "Optional custom name for the document",
+													"type": "text"
+												}
+											]
+										},
+										"url": {
+											"raw": "{{baseUrl}}/cv/upload",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"cv",
+												"upload"
+											]
+										}
+									},
+									"status": "Created",
+									"code": 201,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"id\": \"string\",\n  \"name\": \"string\",\n  \"type\": \"Project Report\",\n  \"message\": \"Document uploaded successfully\"\n}"
+								},
+								{
+									"name": "Validation Error",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "multipart/form-data"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "formdata",
+											"formdata": [
+												{
+													"key": "file",
+													"description": "The PDF document to upload",
+													"type": "file",
+													"src": []
+												},
+												{
+													"key": "type",
+													"value": "CV",
+													"type": "text"
+												},
+												{
+													"key": "name",
+													"value": "string",
+													"description": "Optional custom name for the document",
+													"type": "text"
+												}
+											]
+										},
+										"url": {
+											"raw": "{{baseUrl}}/cv/upload",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"cv",
+												"upload"
+											]
+										}
+									},
+									"status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+									"code": 422,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        7002,\n        5870\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\"\n    },\n    {\n      \"loc\": [\n        1532,\n        4646\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\"\n    }\n  ]\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "evaluate",
+					"item": [
+						{
+							"name": "Evaluate Endpoint",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"job_title\": \"string\",\n  \"cv_id\": \"string\",\n  \"project_report_id\": \"string\"\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/cv/evaluate",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"cv",
+										"evaluate"
+									]
+								},
+								"description": "Start an evaluation of a candidate's CV and project report.\n\nThis endpoint triggers an asynchronous evaluation pipeline and returns a job ID\nto track the evaluation process."
+							},
+							"response": [
+								{
+									"name": "Successful Response",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"job_title\": \"string\",\n  \"cv_id\": \"string\",\n  \"project_report_id\": \"string\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/cv/evaluate",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"cv",
+												"evaluate"
+											]
+										}
+									},
+									"status": "Accepted",
+									"code": 202,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"id\": \"string\",\n  \"status\": \"string\",\n  \"message\": \"Evaluation job queued successfully\"\n}"
+								},
+								{
+									"name": "Validation Error",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"job_title\": \"string\",\n  \"cv_id\": \"string\",\n  \"project_report_id\": \"string\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/cv/evaluate",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"cv",
+												"evaluate"
+											]
+										}
+									},
+									"status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+									"code": 422,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        7002,\n        5870\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\"\n    },\n    {\n      \"loc\": [\n        1532,\n        4646\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\"\n    }\n  ]\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "result",
+					"item": [
+						{
+							"name": "{evaluation_id}",
+							"item": [
+								{
+									"name": "Get Result Endpoint",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/cv/result/:evaluation_id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"cv",
+												"result",
+												":evaluation_id"
+											],
+											"variable": [
+												{
+													"key": "evaluation_id",
+													"value": "string",
+													"description": "ID of the evaluation to retrieve"
+												}
+											]
+										},
+										"description": "Get the result of an evaluation.\n\nThis endpoint returns the status and result of an evaluation job."
+									},
+									"response": [
+										{
+											"name": "Successful Response",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/cv/result/:evaluation_id",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"cv",
+														"result",
+														":evaluation_id"
+													],
+													"variable": [
+														{
+															"key": "evaluation_id"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"id\": \"string\",\n  \"status\": \"string\",\n  \"result\": {\n    \"key_0\": 6829\n  }\n}"
+										},
+										{
+											"name": "Validation Error",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/cv/result/:evaluation_id",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"cv",
+														"result",
+														":evaluation_id"
+													],
+													"variable": [
+														{
+															"key": "evaluation_id"
+														}
+													]
+												}
+											},
+											"status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+											"code": 422,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        7002,\n        5870\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\"\n    },\n    {\n      \"loc\": [\n        1532,\n        4646\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\"\n    }\n  ]\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "List Evaluations Endpoint",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/cv/result",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"cv",
+										"result"
+									]
+								},
+								"description": "List all evaluations with their current status.\n\nReturns a list of all evaluations, including their status, job title,\nand result metrics (if completed)."
+							},
+							"response": [
+								{
+									"name": "Successful Response",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/cv/result",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"cv",
+												"result"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"evaluations\": [\n    {\n      \"id\": \"string\",\n      \"job_title\": \"string\",\n      \"status\": \"completed\",\n      \"cv_id\": \"string\",\n      \"project_report_id\": \"string\",\n      \"created_at\": \"1973-06-30T19:02:23.306Z\",\n      \"updated_at\": \"1958-01-04T14:32:00.459Z\",\n      \"cv_match_rate\": 1016.6153726154926,\n      \"project_score\": null\n    },\n    {\n      \"id\": \"string\",\n      \"job_title\": \"string\",\n      \"status\": \"processing\",\n      \"cv_id\": \"string\",\n      \"project_report_id\": \"string\",\n      \"created_at\": \"1992-04-14T01:45:46.912Z\",\n      \"updated_at\": \"1949-12-25T22:41:52.837Z\",\n      \"cv_match_rate\": 6829.737730587904,\n      \"project_score\": null\n    }\n  ],\n  \"count\": 98\n}"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "/",
+			"item": [
+				{
+					"name": "Root",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Successful Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										""
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "health",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/health",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"health"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Successful Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/health",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"health"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{}"
+						}
+					]
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "/"
+		}
+	]
+}
